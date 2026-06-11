@@ -1,0 +1,53 @@
+body {
+  margin: 0;
+  background-color: hsl(0, 0%, 95%);
+  font-family: "Permanent Marker", cursive;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-weight: bold;
+}
+
+h1 {
+  font-size: 3.5rem;
+}
+
+#container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#btn-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+#btn-container button {
+  width: 80px;
+  height: 80px;
+  font-size: 2rem;
+  font-weight: bold;
+  background-color: hsl(110, 100%, 50%);
+  color: white;
+  border: 2px solid hsl(0, 0%, 20%, 0.3);
+  cursor: pointer;
+}
+
+#resultDisplay {
+  font-size: 1.5rem;
+  margin-bottom: 30px;
+}
+
+#resetBtn {
+  font-family: "Permanent Marker", cursive;
+  padding: 10px 15px;
+  font-size: 1.5rem;
+  border: none;
+  border-radius: 10px;
+  background-color: hsl(210, 100%, 56%);
+  color: white;
+  cursor: pointer;
+}

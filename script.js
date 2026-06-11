@@ -1,40 +1,69 @@
-const slides = document.querySelectorAll(".slides img");
-let slideIndex = 0;
-let intervalId = null;
+const boxes = document.querySelectorAll(`.box`);
+const resultDisplay = document.getElementById(`resultDisplay`);
+const resetBtn = document.getElementById(`resetBtn`);
 
-document.addEventListener("DOMContentLoaded", initializeSlider);
+let turnO = true;
 
-function initializeSlider() {
-  if (slides.length > 0) {
-    slides[slideIndex].classList.add("displaySlide");
-    intervalId = setInterval(nextSlide, 5000); // Automatically advance every 5 seconds
-  }
-}
+let winPattern = [
+  [0, 1, 2],
+  [3, 4, 5],
+  [6, 7, 8],
+  [0, 3, 6],
+  [1, 4, 7],
+  [2, 5, 8],
+  [0, 4, 8],
+  [2, 4, 6],
+];
 
-function showSlides(index) {
-  if (index >= slides.length) {
-    slideIndex = 0; // Loop back to the first slide
-  } else if (index < 0) {
-    slideIndex = slides.length - 1; // Loop to the last slide
-  }
-
-  slides.forEach((slide) => {
-    slide.classList.remove("displaySlide");
+boxes.forEach((box) => {
+  box.addEventListener(`click`, () => {
+    if (turnO) {
+      box.innerText = `O`;
+      turnO = false;
+    } else {
+      box.innerText = `X`;
+      turnO = true;
+    }
+    box.disabled = true;
+    checkWinner();
   });
+});
 
-  slides[slideIndex].classList.add("displaySlide");
-}
+const showWinner = (winner) => {
+  resultDisplay.textContent = `Congratulation's The winner is ${winner}`;
+};
 
-function prevSlide() {
-  clearInterval(intervalId); // Stop auto-slide when navigating manually
-  slideIndex--;
-  showSlides(slideIndex);
-  intervalId = setInterval(nextSlide, 5000); // Restart auto-slide
-}
+const checkWinner = () => {
+  let isDraw = true;
+  for (pattern of winPattern) {
+    let pos1Val = boxes[pattern[0]].innerText;
+    let pos2Val = boxes[pattern[1]].innerText;
+    let pos3Val = boxes[pattern[2]].innerText;
+    if (pos1Val !== `` && pos2Val !== `` && pos3Val !== ``) {
+      if (pos1Val === pos2Val && pos2Val === pos3Val) {
+        showWinner(pos1Val);
+        boxes.forEach((box) => (box.disabled = true));
+        isDraw = false;
+        return;
+      }
+    }
+  }
+  for (let box of boxes) {
+    if (box.innerText === ``) {
+      isDraw = false;
+      break;
+    }
+  }
+  if (isDraw) {
+    resultDisplay.textContent = `Game ended in a Draw!`;
+  }
+};
 
-function nextSlide() {
-  clearInterval(intervalId); // Stop auto-slide when navigating manually
-  slideIndex++;
-  showSlides(slideIndex);
-  intervalId = setInterval(nextSlide, 5000); // Restart auto-slide
-}
+resetBtn.addEventListener(`click`, () => {
+  boxes.forEach((box) => {
+    box.innerText = ``;
+    box.disabled = false;
+  });
+  resultDisplay.textContent = ``;
+  turnO = true;
+});
